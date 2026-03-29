@@ -4,9 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "video2ppt"
-version = "0.0.1"
-description = "Compatibility CLI for Video2PPT.app"
+version = "0.1.0"
+description = "Standalone video to PPTX/PDF converter with CLI and desktop GUI"
 requires-python = ">=3.9"
+readme = "README.md"
+dependencies = [
+    "numpy>=1.24,<3",
+    "opencv-python>=4.8,<5",
+    "Pillow>=10,<12",
+    "python-pptx>=0.6.23,<1",
+]
+
+[project.optional-dependencies]
+build = [
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+video2ppt = "video2ppt.cli:main"
+video2ppt-gui = "video2ppt.gui:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
